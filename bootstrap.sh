@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Rebuild Erik's Claude Code harness on a fresh Linux/macOS box. Idempotent: safe to re-run.
+set -euo pipefail
+cd "$(dirname "$0")"
+have() { command -v "$1" >/dev/null 2>&1; }
+
+# 1. Runtimes
+have uv   || curl -fsSL https://astral.sh/uv/install.sh | sh
+have bun  || curl -fsSL https://bun.sh/install | bash
+have node || { echo "Install Node 22 (nvm install 22) and re-run"; exit 1; }
+have claude || npm i -g @anthropic-ai/claude-code
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+
+# 2. CLI tools
+have rtk      || curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
+have graphify || uv tool install graphifyy
+npm i -g @agentmemory/agentmemory
+
+# 3. Plugins (marketplace -> plugin)
+for m in dietrichgebert/ponytail nutlope/hallmark thedotmack/claude-mem rohitg00/agentmemory; do
+  claude plugin marketplace add "$m" || true
+done
+for p in superpowers@claude-plugins-official ponytail@ponytail hallmark@hallmark claude-mem@thedotmack agentmemory@agentmemory; do
+  claude plugin install "$p" || true
+done
+claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp || true
+
+# 4. Config (backup whatever is there first)
+mkdir -p ~/.claude/skills ~/.agentmemory
+for f in settings.json CLAUDE.md RTK.md ponytail-statusline.sh; do
+  [ -f ~/.claude/$f ] && cp ~/.claude/$f ~/.claude/$f.pre-harness
+  cp claude/$f ~/.claude/$f
+done
+cp -r claude/skills/* ~/.claude/skills/
+
+# 5. agentmemory: daemon + flags (never commit keys; put them in ~/.agentmemory/.env by hand)
+[ -f ~/.agentmemory/.env ] || agentmemory init
+grep -q 'harness overrides' ~/.agentmemory/.env || cat agentmemory.env >> ~/.agentmemory/.env
+agentmemory connect claude-code || true
+have cursor && agentmemory connect cursor || true
+
+cat <<MSG
+Done. Next:
+  - start the memory daemon:   agentmemory &      (then: agentmemory status)
+  - restore memories:          see README.md "Data"
+  - restart Claude Code and run /plugin to check everything is enabled
+MSG

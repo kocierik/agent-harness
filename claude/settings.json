@@ -1,0 +1,77 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/**)",
+      "Task",
+      "WebSearch"
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true,
+    "claude-mem@thedotmack": true,
+    "ponytail@ponytail": true,
+    "hallmark@hallmark": true,
+    "agentmemory@agentmemory": true
+  },
+  "extraKnownMarketplaces": {
+    "mattpocock": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/mattpocock/skills.git"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/dietrichgebert/ponytail.git"
+      }
+    },
+    "hallmark": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/nutlope/hallmark.git"
+      }
+    },
+    "agentmemory": {
+      "source": {
+        "source": "github",
+        "repo": "rohitg00/agentmemory"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
+    }
+  },
+  "theme": "dark",
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/ponytail-statusline.sh"
+  }
+}
