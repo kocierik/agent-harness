@@ -11,7 +11,7 @@ Erik's Claude Code harness, reproducible: `./bootstrap.sh` on a new machine.
 | **superpowers** | Process skills: brainstorming, plans, TDD, debugging, verification |
 | **hallmark** | UI design skill |
 | **grill-me / grilling** | Symlinked from the mattpocock marketplace clone (auto-update on); manual refresh: `claude plugin marketplace update mattpocock` |
-| **graphify** | Codebase -> knowledge graph |
+| **graphify** | Codebase -> knowledge graph (skill installed by `graphify install`) |
 | **typescript-lsp / pyright-lsp** | Type errors after each edit + precise go-to-definition (needs the npm language servers) |
 | **context7** | Library docs MCP (user scope) |
 
@@ -29,4 +29,4 @@ Config is here; memories are not.
 cp ~/.claude/{settings.json,CLAUDE.md,RTK.md,ponytail-statusline.sh} claude/
 ```
 
-Cursor: claude-mem wires itself via `~/.cursor/hooks.json` + `~/.cursor/mcp.json` (run claude-mem's Cursor setup on a new machine).
+Cursor: `bootstrap.sh` runs `claude-mem cursor install user` when `~/.cursor` exists.

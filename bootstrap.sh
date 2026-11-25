@@ -32,12 +32,15 @@ for f in settings.json CLAUDE.md RTK.md ponytail-statusline.sh; do
   [ -f ~/.claude/$f ] && cp ~/.claude/$f ~/.claude/$f.pre-harness
   cp claude/$f ~/.claude/$f
 done
-cp -r claude/skills/* ~/.claude/skills/
+graphify install --platform claude
 # grill-me tracks upstream: symlink into the mattpocock marketplace clone (auto-updated)
 MP=~/.claude/plugins/marketplaces/mattpocock/skills/productivity
 for s in grill-me grilling; do rm -rf ~/.claude/skills/$s; ln -s "$MP/$s" ~/.claude/skills/$s; done
 python3 -c "import json,os;p=os.path.expanduser('~/.claude/plugins/known_marketplaces.json');d=json.load(open(p));d['mattpocock']['autoUpdate']=True;json.dump(d,open(p,'w'),indent=2)"
 
+
+# 5. Cursor shares claude-mem's memory (user-level hooks + MCP)
+if [ -d ~/.cursor ] && have claude-mem; then claude-mem cursor install user; fi
 
 cat <<MSG
 Done. Next:
