@@ -13,6 +13,7 @@ Erik's Claude Code harness, reproducible: `./bootstrap.sh` on a new machine.
 | **hallmark** | UI design skill |
 | **grill-me / grilling** | Symlinked from the mattpocock marketplace clone (auto-update on); manual refresh: `claude plugin marketplace update mattpocock` |
 | **graphify** | Codebase -> knowledge graph |
+| **typescript-lsp / pyright-lsp** | Type errors after each edit + precise go-to-definition (needs the npm language servers) |
 | **context7** | Library docs MCP (user scope) |
 
 Not used on purpose: AI-DLC (removed), beads (agentmemory actions/leases + claude-mem work_state cover it), frontend-design (overlaps hallmark).

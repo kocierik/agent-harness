@@ -6,12 +6,31 @@
       "WebSearch"
     ]
   },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/ponytail-statusline.sh"
+  },
   "enabledPlugins": {
     "superpowers@anthropic-plugin-directory": true,
     "claude-mem@thedotmack": true,
     "ponytail@ponytail": true,
     "hallmark@hallmark": true,
-    "agentmemory@agentmemory": true
+    "agentmemory@agentmemory": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "mattpocock": {
@@ -56,22 +75,5 @@
     }
   },
   "theme": "dark",
-  "agentPushNotifEnabled": true,
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "rtk hook claude"
-          }
-        ]
-      }
-    ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/ponytail-statusline.sh"
-  }
+  "agentPushNotifEnabled": true
 }

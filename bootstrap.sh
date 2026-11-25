@@ -14,13 +14,14 @@ export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 # 2. CLI tools
 have rtk      || curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
 have graphify || uv tool install graphifyy
-npm i -g @agentmemory/agentmemory
+npm i -g @agentmemory/agentmemory typescript-language-server typescript pyright
 
 # 3. Plugins (marketplace -> plugin)
 for m in mattpocock/skills dietrichgebert/ponytail nutlope/hallmark thedotmack/claude-mem rohitg00/agentmemory; do
   claude plugin marketplace add "$m" || true
 done
-for p in superpowers@claude-plugins-official ponytail@ponytail hallmark@hallmark claude-mem@thedotmack agentmemory@agentmemory; do
+for p in superpowers@claude-plugins-official ponytail@ponytail hallmark@hallmark claude-mem@thedotmack agentmemory@agentmemory \
+         typescript-lsp@claude-plugins-official pyright-lsp@claude-plugins-official; do
   claude plugin install "$p" || true
 done
 claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp || true
