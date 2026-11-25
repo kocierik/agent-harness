@@ -28,7 +28,6 @@
     "claude-mem@thedotmack": true,
     "ponytail@ponytail": true,
     "hallmark@hallmark": true,
-    "agentmemory@agentmemory": true,
     "typescript-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true
   },
@@ -49,12 +48,6 @@
       "source": {
         "source": "git",
         "url": "https://github.com/nutlope/hallmark.git"
-      }
-    },
-    "agentmemory": {
-      "source": {
-        "source": "github",
-        "repo": "rohitg00/agentmemory"
       }
     }
   },
