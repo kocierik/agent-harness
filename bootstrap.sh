@@ -17,7 +17,7 @@ have graphify || uv tool install graphifyy
 npm i -g @agentmemory/agentmemory
 
 # 3. Plugins (marketplace -> plugin)
-for m in dietrichgebert/ponytail nutlope/hallmark thedotmack/claude-mem rohitg00/agentmemory; do
+for m in mattpocock/skills dietrichgebert/ponytail nutlope/hallmark thedotmack/claude-mem rohitg00/agentmemory; do
   claude plugin marketplace add "$m" || true
 done
 for p in superpowers@claude-plugins-official ponytail@ponytail hallmark@hallmark claude-mem@thedotmack agentmemory@agentmemory; do
@@ -32,6 +32,10 @@ for f in settings.json CLAUDE.md RTK.md ponytail-statusline.sh; do
   cp claude/$f ~/.claude/$f
 done
 cp -r claude/skills/* ~/.claude/skills/
+# grill-me tracks upstream: symlink into the mattpocock marketplace clone (auto-updated)
+MP=~/.claude/plugins/marketplaces/mattpocock/skills/productivity
+for s in grill-me grilling; do rm -rf ~/.claude/skills/$s; ln -s "$MP/$s" ~/.claude/skills/$s; done
+python3 -c "import json,os;p=os.path.expanduser('~/.claude/plugins/known_marketplaces.json');d=json.load(open(p));d['mattpocock']['autoUpdate']=True;json.dump(d,open(p,'w'),indent=2)"
 
 # 5. agentmemory: daemon + flags (never commit keys; put them in ~/.agentmemory/.env by hand)
 [ -f ~/.agentmemory/.env ] || agentmemory init

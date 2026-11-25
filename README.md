@@ -11,7 +11,7 @@ Erik's Claude Code harness, reproducible: `./bootstrap.sh` on a new machine.
 | **ponytail** | Lazy-senior-dev mode (fewer lines, fewer tokens) + statusline |
 | **superpowers** | Process skills: brainstorming, plans, TDD, debugging, verification |
 | **hallmark** | UI design skill |
-| **grill-me / grilling** | Copied from mattpocock/skills (user scope, no auto-update) |
+| **grill-me / grilling** | Symlinked from the mattpocock marketplace clone (auto-update on); manual refresh: `claude plugin marketplace update mattpocock` |
 | **graphify** | Codebase -> knowledge graph |
 | **context7** | Library docs MCP (user scope) |
 
