@@ -20,7 +20,7 @@ npm i -g typescript-language-server typescript pyright
 for m in mattpocock/skills dietrichgebert/ponytail nutlope/hallmark thedotmack/claude-mem; do
   claude plugin marketplace add "$m" || true
 done
-for p in superpowers@claude-plugins-official ponytail@ponytail hallmark@hallmark claude-mem@thedotmack \
+for p in superpowers@anthropic-plugin-directory ponytail@ponytail hallmark@hallmark claude-mem@thedotmack \
          typescript-lsp@claude-plugins-official pyright-lsp@claude-plugins-official; do
   claude plugin install "$p" || true
 done
@@ -33,6 +33,7 @@ for f in settings.json CLAUDE.md RTK.md ponytail-statusline.sh; do
   cp claude/$f ~/.claude/$f
 done
 graphify install --platform claude
+mkdir -p ~/projects && ln -sfn "$PWD/projects/CLAUDE.md" ~/projects/CLAUDE.md
 # grill-me tracks upstream: symlink into the mattpocock marketplace clone (auto-updated)
 MP=~/.claude/plugins/marketplaces/mattpocock/skills/productivity
 for s in grill-me grilling; do rm -rf ~/.claude/skills/$s; ln -s "$MP/$s" ~/.claude/skills/$s; done

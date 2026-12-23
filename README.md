@@ -17,6 +17,8 @@ Erik's Claude Code harness, reproducible: `./bootstrap.sh` on a new machine.
 
 Not used on purpose: AI-DLC (removed), agentmemory (claude-mem already covers Claude Code + Cursor), beads (claude-mem work_state + Claude Code Tasks cover it), frontend-design (overlaps hallmark).
 
+`projects/CLAUDE.md` is the project map and shared rules, symlinked to `~/projects/CLAUDE.md`.
+
 ## Data (not in git)
 Config is here; memories are not.
 - claude-mem: `~/.claude-mem/claude-mem.db` -> use `/claude-mem:backup-setup` or `/claude-mem:cloud-sync`
